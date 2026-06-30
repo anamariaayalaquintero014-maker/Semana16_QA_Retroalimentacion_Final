@@ -1,6 +1,8 @@
 # Dependencias y librerías descargadas
 node_modules/
 
+
+
 # Archivos de entorno y configuración local
 .env
 .env.*
