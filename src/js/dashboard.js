@@ -3,10 +3,18 @@ import Chart from 'chart.js/auto';
 let chart = null;
 
 export function renderDashboard(bugs = [], mejoras = [], coevaluaciones = []) {
+  // Total de bugs registrados
   const total = bugs.length;
-  const corregidos = bugs.filter((bug) => bug.estado === 'Corregido').length;
-  const pendientes = bugs.filter((bug) => bug.estado !== 'Corregido').length;
 
+  // Mejora aplicada por estudiante:
+  // Contar solo los bugs con estado "Corregido"
+  const corregidos = bugs.filter((bug) => bug.estado === 'Corregido').length;
+
+  // Mejora aplicada por estudiante:
+  // Contar como pendientes únicamente los bugs con estado "Pendiente"
+  const pendientes = bugs.filter((bug) => bug.estado === 'Pendiente').length;
+
+  // Actualizar métricas en el dashboard
   document.getElementById('metric-total-bugs').textContent = total;
   document.getElementById('metric-corregidos').textContent = corregidos;
   document.getElementById('metric-pendientes').textContent = pendientes;
@@ -16,6 +24,7 @@ export function renderDashboard(bugs = [], mejoras = [], coevaluaciones = []) {
   const ctx = document.getElementById('bugsChart');
   if (!ctx) return;
 
+  // Priorización de bugs
   const prioridades = ['Alta', 'Media', 'Baja'];
   const data = prioridades.map((prioridad) => bugs.filter((bug) => bug.prioridad === prioridad).length);
 
@@ -23,6 +32,8 @@ export function renderDashboard(bugs = [], mejoras = [], coevaluaciones = []) {
     chart.destroy();
   }
 
+  // Mejora aplicada por estudiante:
+  // Agregar colores distintos para cada barra
   chart = new Chart(ctx, {
     type: 'bar',
     data: {
@@ -31,6 +42,7 @@ export function renderDashboard(bugs = [], mejoras = [], coevaluaciones = []) {
         {
           label: 'Bugs por prioridad',
           data,
+          backgroundColor: ['#e74c3c', '#f1c40f', '#2ecc71'], // rojo, amarillo, verde
         },
       ],
     },
@@ -38,7 +50,7 @@ export function renderDashboard(bugs = [], mejoras = [], coevaluaciones = []) {
       responsive: true,
       plugins: {
         legend: { display: false },
-        title: { display: true, text: 'Priorizacion de bugs encontrados' },
+        title: { display: true, text: 'Priorización de bugs encontrados' },
       },
       scales: {
         y: { beginAtZero: true, ticks: { precision: 0 } },

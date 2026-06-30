@@ -1,0 +1,48 @@
+# Dependencias y librerías descargadas
+node_modules/
+
+# Archivos de entorno y configuración local
+.env
+.env.*
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+
+# Carpeta de evidencias (solo local)
+evidencias/
+
+# Archivos comprimidos y temporales
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+
+# Copias o bases de datos locales
+db.json
+db.initial.json
+
+# Archivos de build o temporales de Vite
+dist/
+.cache/
+vite.config.js.timestamp*
+
+# Archivos de sistema o editor
+.idea/
+*.swp
+*.swo
+
+# Archivos de pruebas o mocks locales
+__tests__/
+__mocks__/
+coverage/
+
+# Archivos generados por herramientas de documentación o QA
+docs/*.md
+docs/*.html
+docs/*.pdf
+
+# Archivos de respaldo o exportaciones locales
+backup/
+exportaciones/

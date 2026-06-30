@@ -13,8 +13,8 @@
   },
   "dependencies": {
     "@vitejs/plugin-legacy": "latest",
-    "bootstrap": "latest",
-    "bootstrap-icons": "latest",
+    "bootstrap": "^5.3.8",
+    "bootstrap-icons": "^1.13.1",
     "chart.js": "latest",
     "sweetalert2": "latest"
   },
