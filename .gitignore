@@ -5,12 +5,17 @@ node_modules/
 .env
 .env.*
 .vscode/
+.idea/
 .DS_Store
 Thumbs.db
 *.log
 
-# Carpeta de evidencias (solo local)
-evidencias/
+# Ignorar todo dentro de evidencias
+evidencias/*
+
+# Pero mantener estas subcarpetas
+!evidencias/antes/
+!evidencias/consola/
 
 # Archivos comprimidos y temporales
 *.zip
@@ -29,7 +34,6 @@ dist/
 vite.config.js.timestamp*
 
 # Archivos de sistema o editor
-.idea/
 *.swp
 *.swo
 
